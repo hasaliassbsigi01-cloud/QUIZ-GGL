@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Bahaya Konsumsi Gula, Garam, dan Lemak Berlebihan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #e74c3c; /* Warna merah untuk menekankan bahaya */
+        }
+        .quiz-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            margin-bottom: 20px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        #results {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        .correct {
+            color: #2ecc71;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quiz: Bahaya Konsumsi Gula, Garam, dan Lemak Berlebihan</h1>
+    <div class="quiz-container" id="quiz"></div>
+    <div id="results"></div>
+
+    <script>
+        const questions = [
+            {
+                question: "Apa risiko utama dari mengonsumsi gula secara berlebihan?",
+                options: ["Karies gigi", "Diabetes", "Keduanya", "Tidak ada"],
+                answer: 2 // Indeks jawaban benar (0-based)
+            },
+            {
+                question: "Mengapa garam berlebihan berbahaya bagi kesehatan?",
+                options: ["Menyebabkan hipertensi", "Menyebabkan dehidrasi", "Keduanya", "Tidak ada efek"],
+                answer: 2
+            },
+            {
+                question: "Apa efek lemak jenuh yang berlebihan pada tubuh?",
+                options: ["Meningkatkan risiko penyakit jantung", "Menyebabkan obesitas", "Keduanya", "Tidak berbahaya"],
+                answer: 2
+            },
+            {
+                question: "Berapa batas harian gula yang direkomendasikan oleh ahli kesehatan?",
+                options: ["Kurang dari 25 gram", "Lebih dari 50 gram", "Tidak ada batas", "Hanya untuk anak-anak"],
+                answer: 0
+            },
+            {
+                question: "Bagaimana cara mengurangi asupan garam dalam makanan sehari-hari?",
+                options: ["Menggunakan rempah-rempah alami", "Makan makanan olahan lebih banyak", "Minum air lebih banyak", "Tidak perlu dikurangi"],
+                answer: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        const quizElement = document.getElementById('quiz');
+        const resultsElement = document.getElementById('results');
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            quizElement.innerHTML = `
+                <div class="question">${currentQuestion + 1}. ${question.question}</div>
+                <div class="options">
+                    ${question.options.map((option, index) => `
+                        <label>
+                            <input type="radio" name="answer" value="${index}">
+                            ${option}
+                        </label><br>
+                    `).join('')}
+                </div>
+                <button onclick="checkAnswer()">Jawab</button>
+            `;
+        }
+
+        function checkAnswer() {
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            if (selectedOption) {
+                const answerIndex = parseInt(selectedOption.value);
+                if (answerIndex === questions[currentQuestion].answer) {
+                    score++;
+                }
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            } else {
+                alert("Pilih jawaban terlebih dahulu!");
+            }
+        }
+
+        function showResults() {
+            quizElement.innerHTML = ''; // Kosongkan quiz
+            resultsElement.innerHTML = `
+                <h2>Hasil Quiz Anda:</h2>
+                <p>Anda menjawab benar sebanyak ${score} dari ${questions.length} pertanyaan.</p>
+                <p class="${score === questions.length ? 'correct' : 'incorrect'}">
+                    ${score === questions.length ? 'Selamat! Anda sangat paham tentang bahaya gula, garam, dan lemak.' : 'Ingat, konsumsi gula, garam, dan lemak berlebihan bisa menyebabkan penyakit serius seperti diabetes, hipertensi, dan penyakit jantung. Jaga kesehatan dengan pola makan seimbang!'}
+                </p>
+                <button onclick="location.reload()">Main Ulang</button>
+            `;
+        }
+
+        // Mulai quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
